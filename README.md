@@ -32,7 +32,9 @@ The identifier then computes **Validation RMSE** over the 52 categories, compari
 
 ### Interpretation Limits
 
-Exponential and Weibull distributions overlap: a Weibull distribution with shape `k = 1` is Exponential (with scale equal to `1 / rate`). With finite samples, especially small Validation subsets, distinguishing these families can be ambiguous. The interface flags close Exponential and Weibull RMSE values but does not force a tie-break or guarantee identification. RMSE also depends on the chosen binning. Since Validation is used to select the lowest-scoring model, the winning score is not a fully independent final performance estimate; a separate test set or nested cross-validation would be needed for that.
+Exponential and Weibull distributions overlap: a Weibull distribution with shape `k = 1` is Exponential (with scale equal to `1 / rate`). With finite samples, especially small Validation subsets, distinguishing these families can be ambiguous. The interface flags close Exponential and Weibull RMSE values but does not force a tie-break or guarantee identification.
+
+RMSE also depends on the chosen binning. Since Validation is used to select the lowest-scoring model, the winning score is not a fully independent final performance estimate; a separate test set or nested cross-validation would be needed for that.
 
 ## Benchmark
 
@@ -49,7 +51,7 @@ The benchmark evaluates the Training/Validation identification method with its u
 
 The 90.0% result describes this run over the configured seeds and sample sizes only; it is not a guaranteed or general accuracy for the method. In particular, the lower Exponential accuracy illustrates the ambiguity between related distribution families.
 
-To rerun it in the app, open the identification section and use its internal evaluation button. The defaults are defined in `identification.py` as `BENCHMARK_SEEDS` and `BENCHMARK_SAMPLE_SIZES`.
+To reproduce these results, run `benchmark_identification()` using the default configuration in `identification.py`. The defaults are defined as `BENCHMARK_SEEDS` and `BENCHMARK_SAMPLE_SIZES`.
 
 ## Installation and Running
 
@@ -104,15 +106,8 @@ The direct dependencies are pinned to the versions installed when the tests and 
 | `identification.py` | Data splitting, grouped MLE, Validation RMSE, and benchmark configuration |
 | `test_identification.py` | Regression and benchmark-configuration tests |
 | `requirements.txt` | Pinned direct runtime dependencies |
+| `.gitignore` | Excludes unnecessary files and sensitive local configuration from version control |
 
 ## AI Tooling
 
 AI tools were used as development aids for code and documentation work. The benchmark figures above are from an actual run of the project's current implementation; they are not generated or estimated by an AI tool.
-
-### Limitations in Distribution Identification
-
-In this project, distribution identification is based on the lowest Validation RMSE. One limitation of this approach arises when distinguishing between the Exponential and Weibull distributions, since the Exponential distribution is a special case of the Weibull distribution (with shape parameter \(k=1\)).
-
-As a result, the Weibull distribution, which has an additional shape parameter, may achieve a similar or slightly lower RMSE and consequently be selected as the best-fitting model, even when the data were generated from an Exponential distribution. This does not necessarily indicate poor fitting performance, but rather a limitation of using RMSE alone to distinguish between distribution families.
-
-Criteria such as AIC and BIC can account for model complexity and may help improve the distinction between models. However, the current version uses RMSE to keep the identification process relatively simple and focused.
