@@ -48,9 +48,7 @@ st.markdown(
     }
     [data-testid="stSidebar"] > div:first-child { padding-top: 1.4rem; }
     [data-testid="stSidebarCollapseButton"] { display: none; }
-    [data-testid="stApp"]:has([data-testid="stTab"][data-key="1"][aria-selected="true"]) [data-testid="stSidebar"] {
-        display: none;
-    }
+    body:has(.route-identifier) [data-testid="stSidebar"] { display: none; }
     [data-testid="stMainMenuItem-autoRerun"] { display: none; }
     .block-container { max-width: 1500px; padding-top: 2.2rem; padding-bottom: 3rem; }
     h1, h2, h3, p, label { color: inherit; }
@@ -126,10 +124,115 @@ st.markdown(
     .stTabs [data-baseweb="tab-list"] { gap: .4rem; }
     .stTabs [data-baseweb="tab"] { color: var(--muted); }
     [data-testid="stDataFrame"] { color-scheme: inherit; }
+    body:has(.home-page) [data-testid="stAppViewContainer"] {
+        background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #2563eb 8%, Canvas), Canvas) !important;
+        color: CanvasText;
+    }
+    body:has(.home-page) [data-testid="stHeader"] { background: color-mix(in srgb, Canvas 92%, transparent); }
+    body:has(.home-page) .block-container { max-width: 1120px; padding: 1.4rem 1.5rem 2rem; }
+    .home-page { display: none; }
+    .home-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem 1.5rem;
+        padding-top: .35rem;
+        direction: ltr;
+        margin-bottom: 2rem;
+    }
+    .home-title {
+        flex: 1 1 18rem;
+        min-width: 0;
+        margin: 0;
+        color: CanvasText;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+    .home-badge {
+        flex: 0 0 auto;
+        padding: .35rem .8rem;
+        border: 1px solid color-mix(in srgb, #0f766e 28%, Canvas);
+        border-radius: 999px;
+        background: color-mix(in srgb, #0f766e 12%, Canvas);
+        color: color-mix(in srgb, CanvasText 72%, #0f766e);
+        font-size: .85rem;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+    .home-welcome {
+        padding: 2rem 1.5rem 2.2rem;
+        margin: 0 auto 1.5rem;
+        border: 1px solid color-mix(in srgb, CanvasText 10%, Canvas);
+        border-radius: 18px;
+        background: linear-gradient(145deg, color-mix(in srgb, CanvasText 3%, Canvas), Canvas);
+        box-shadow: 0 16px 38px color-mix(in srgb, CanvasText 8%, transparent);
+        text-align: center;
+        direction: ltr;
+    }
+    .home-welcome h1 { margin: 0 0 .9rem; color: CanvasText; font-size: 2rem; font-weight: 750; line-height: 1.25; }
+    .home-welcome p { max-width: 720px; margin: 0 auto; color: color-mix(in srgb, CanvasText 70%, Canvas); font-size: 1.05rem; line-height: 1.7; }
+    .home-card {
+        min-height: 180px;
+        padding: .35rem .15rem .5rem;
+        color: CanvasText;
+        text-align: right;
+        direction: ltr;
+    }
+    .home-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin: 0 0 1.15rem auto;
+        border: 1px solid color-mix(in srgb, var(--card-accent) 24%, Canvas);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--card-accent) 12%, Canvas);
+        color: color-mix(in srgb, CanvasText 72%, var(--card-accent));
+        font-size: 1.45rem;
+    }
+    .home-card h2 { margin: 0 0 .65rem; color: CanvasText; font-size: 1.25rem; font-weight: 700; }
+    .home-card p { min-height: 3.2rem; margin: 0; color: color-mix(in srgb, CanvasText 72%, Canvas); line-height: 1.6; }
+    .st-key-identifier_card { --card-accent: #0f766e; }
+    .st-key-simulator_card { --card-accent: #2563eb; }
+    .st-key-identifier_card,
+    .st-key-simulator_card { transition: transform 160ms ease, box-shadow 160ms ease; }
+    .st-key-identifier_card:hover,
+    .st-key-simulator_card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px color-mix(in srgb, CanvasText 12%, transparent); }
+    .st-key-identifier_card button[kind="primary"],
+    .st-key-simulator_card button[kind="primary"] {
+        min-height: 2.9rem;
+        border: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+        border-radius: 9px;
+        color: #ffffff;
+        font-weight: 700;
+        transition: filter 140ms ease, transform 140ms ease;
+    }
+    .st-key-identifier_card button[kind="primary"] { background: #087f70 !important; background-image: none !important; }
+    .st-key-simulator_card button[kind="primary"] { background: #2563eb !important; background-image: none !important; }
+    .st-key-identifier_card button[kind="primary"]:hover,
+    .st-key-simulator_card button[kind="primary"]:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .st-key-identifier_card button[kind="primary"]:focus-visible,
+    .st-key-simulator_card button[kind="primary"]:focus-visible { outline: 3px solid color-mix(in srgb, var(--card-accent) 48%, Canvas); outline-offset: 3px; }
+    .home-footer { margin-top: 1.6rem; color: color-mix(in srgb, CanvasText 64%, Canvas); text-align: center; direction: ltr; font-size: .9rem; }
+    .home-footer-label { margin-right: .4rem; font-weight: 650; }
+    .distribution-list { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: .35rem 0 0; padding: 0; list-style: none; }
+    .distribution-list li { padding: .3rem .65rem; border: 1px solid color-mix(in srgb, CanvasText 12%, Canvas); border-radius: 999px; background: color-mix(in srgb, CanvasText 4%, Canvas); color: CanvasText; }
+    .route-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
     @media (max-width: 700px) {
         .block-container { padding: 1.2rem 1rem 2rem; }
         .hero { padding: 1.3rem; }
         .hero h1 { font-size: 1.65rem; }
+        body:has(.home-page) .block-container { padding: 1rem 1rem 1.5rem; }
+        .home-topbar { margin-bottom: 1.4rem; }
+        .home-welcome { padding: 1.6rem 1rem 1.75rem; }
+        .home-welcome h1 { font-size: 1.65rem; }
+        .home-card { min-height: 0; }
+        .home-card p { min-height: 0; margin-bottom: 1rem; }
+        .distribution-list { display: flex; }
     }
     </style>
     """,
@@ -153,6 +256,61 @@ def metric_card(label: str, value: float) -> None:
         unsafe_allow_html=True,
     )
 
+
+st.session_state.setdefault("page", "home")
+current_page = st.session_state["page"]
+
+if current_page == "home":
+    st.markdown('<div class="home-page"></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<header class="home-topbar"><span class="home-badge">Home</span>'
+        '<span class="home-title">Probability Distribution Simulator</span></header>'
+        '<section class="home-welcome"><h1>Explore Probability Distributions</h1>'
+        '<p>Simulate, visualize, analyze, and identify probability distributions through an interactive interface.</p></section>',
+        unsafe_allow_html=True,
+    )
+    simulator_column, identifier_column = st.columns(2, gap="small")
+    with identifier_column:
+        with st.container(key="identifier_card", border=True):
+            st.markdown(
+                '<div class="home-card"><div class="home-card-icon">🧠</div>'
+                '<h2>Distribution Identifier</h2>'
+                '<p>Identify distribution families using grouped MLE and Validation RMSE.</p></div>',
+                unsafe_allow_html=True,
+            )
+            if st.button("Open Identifier  →", type="primary", key="open_identifier", width="stretch"):
+                st.session_state["page"] = "identifier"
+                st.rerun()
+    with simulator_column:
+        with st.container(key="simulator_card", border=True):
+            st.markdown(
+                '<div class="home-card"><div class="home-card-icon">📊</div>'
+                '<h2>Distribution Simulator</h2>'
+                '<p>Generate samples, explore PDF/PMF and CDF plots, and compare parameters.</p></div>',
+                unsafe_allow_html=True,
+            )
+            if st.button("Open Simulator  →", type="primary", key="open_simulator", width="stretch"):
+                st.session_state["page"] = "simulator"
+                st.rerun()
+    st.markdown(
+        '<footer class="home-footer"><span class="home-footer-label">Supported distributions</span>'
+        '<ul class="distribution-list"><li>Uniform</li><li>Normal</li><li>Exponential</li>'
+        '<li>Poisson</li><li>Weibull</li></ul></footer>',
+        unsafe_allow_html=True,
+    )
+    st.stop()
+
+st.markdown(f'<div class="route-{current_page}"></div>', unsafe_allow_html=True)
+route_column, title_column = st.columns([1, 5])
+with route_column:
+    if st.button("← Home", key="return_home"):
+        st.session_state["page"] = "home"
+        st.rerun()
+with title_column:
+    st.markdown(
+        f'<div class="route-header"><strong>Probability Distribution {"Simulator" if current_page == "simulator" else "Identifier"}</strong></div>',
+        unsafe_allow_html=True,
+    )
 
 with st.sidebar:
     st.markdown("### ⚙️ تنظیم شبیه‌سازی")
@@ -209,20 +367,7 @@ with st.sidebar:
             second_scale = st.number_input("پارامتر مقیاس دوم (λ)", min_value=0.0001, value=float(parameters["scale"] * 1.5), step=0.5, key="compare_weibull_scale")
             comparison_parameters = {"k": second_k, "scale": second_scale}
 
-st.markdown(
-    """
-    <header class="hero">
-    <div class="eyebrow">شبیه‌سازی، تحلیل و شناسایی توزیع‌های احتمال</div>
-      <h1>Probability Distribution Simulator</h1>
-    <p>با تولید نمونه‌های تصادفی، نمایش نمودارهای نظری و تحلیل آماری، رفتار توزیع‌های احتمال را بررسی کنید و توزیع مناسب داده‌ها را شناسایی کنید.</p>
-    </header>
-    """,
-    unsafe_allow_html=True,
-)
-
-simulator_tab, identification_tab = st.tabs(["شبیه‌ساز", "شناسایی توزیع"])
-
-with simulator_tab:
+if current_page == "simulator":
     if name == "uniform" and parameters["b"] <= parameters["a"]:
         st.error("کران بالا باید بزرگ‌تر از کران پایین باشد.")
         st.stop()
@@ -288,7 +433,7 @@ with simulator_tab:
     ):
         st.markdown(f'<div class="insight">{explanation}</div>', unsafe_allow_html=True)
 
-with identification_tab:
+if current_page == "identifier":
     section_heading("تشخیص خودکار توزیع", "برازش فقط روی Training انجام می‌شود؛ انتخاب مدل با احتمال‌های Validation و بدون دسترسی به برچسب مولد انجام می‌گیرد.")
     control_columns = st.columns(2)
     with control_columns[0]:
