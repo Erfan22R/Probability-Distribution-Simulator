@@ -108,6 +108,18 @@ The direct dependencies are pinned to the versions installed when the tests and 
 | `requirements.txt` | Pinned direct runtime dependencies |
 | `.gitignore` | Excludes unnecessary files and sensitive local configuration from version control |
 
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/Home.png)
+
+### Search Results
+![Distribution_Simulator](screenshots/Distribution_Simulator.png)
+
+### Movie Details
+![Distribution_Identifier](screenshots/Distribution_Identifier.png)
+
+
 ## AI Tooling
 
 AI tools were used as development aids for code and documentation work. The benchmark figures above are from an actual run of the project's current implementation; they are not generated or estimated by an AI tool.
